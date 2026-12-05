@@ -300,16 +300,16 @@ function NavegacionFechaMovil(props: { fechaActual: string }) {
 
   return (
     <div className="mx-5 mb-3 flex items-center gap-1.5 sm:hidden">
-      <a href={"/?fecha=" + ayer} aria-label="Día anterior" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white font-mono text-sm font-bold text-[#10203A]">‹</a>
+      <a href={"/?fecha=" + ayer} aria-label="Día anterior" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#10203A]/15 bg-white font-mono text-sm font-bold text-[#10203A]">‹</a>
       <form method="GET" className="flex min-w-0 flex-1 items-center gap-1.5">
-        <input type="date" name="fecha" aria-label="Fecha de los resultados" defaultValue={fechaActual} max={hoy} className="h-9 w-full min-w-0 rounded-lg border border-white/15 bg-white px-2 font-mono text-xs text-[#10203A]" />
+        <input type="date" name="fecha" aria-label="Fecha de los resultados" defaultValue={fechaActual} max={hoy} className="h-9 w-full min-w-0 rounded-lg border border-[#10203A]/15 bg-white px-2 font-mono text-xs text-[#10203A]" />
         <button type="submit" aria-label="Ver" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-sm font-bold text-white" style={{ backgroundColor: COLOR_VERDE_RD }}>✓</button>
       </form>
       {noHayManana ? null : (
-        <a href={"/?fecha=" + manana} aria-label="Día siguiente" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white font-mono text-sm font-bold text-[#10203A]">›</a>
+        <a href={"/?fecha=" + manana} aria-label="Día siguiente" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#10203A]/15 bg-white font-mono text-sm font-bold text-[#10203A]">›</a>
       )}
       {esHoy ? null : (
-        <a href="/" aria-label="Volver a hoy" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-sm text-[#E7A63C]">⟲</a>
+        <a href="/" aria-label="Volver a hoy" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#10203A]/15 text-sm text-[#10203A]">⟲</a>
       )}
     </div>
   );
@@ -354,12 +354,12 @@ export function PanelSuperior(props: { cambios: Cambio[]; fechaActual: string; h
         {/* Computadora: version completa, sin tocar. En celular este control de
             fecha vive mas abajo, dentro de "¿Que salio hoy?" (ver NavegacionFechaMovil). */}
         <div className="hidden flex-wrap items-center gap-2 sm:flex">
-          <a href={"/?fecha=" + ayer} className="rounded-lg border border-white/15 bg-white px-3 py-2 text-center font-mono text-sm font-semibold text-[#10203A] hover:bg-[#FBF7EE]">← Anterior</a>
+          <a href={"/?fecha=" + ayer} className="rounded-lg border border-[#10203A]/15 bg-white px-3 py-2 text-center font-mono text-sm font-semibold text-[#10203A] hover:bg-[#FBF7EE]">← Anterior</a>
           {noHayManana ? null : (
-            <a href={"/?fecha=" + manana} className="rounded-lg border border-white/15 bg-white px-3 py-2 text-center font-mono text-sm font-semibold text-[#10203A] hover:bg-[#FBF7EE]">Siguiente →</a>
+            <a href={"/?fecha=" + manana} className="rounded-lg border border-[#10203A]/15 bg-white px-3 py-2 text-center font-mono text-sm font-semibold text-[#10203A] hover:bg-[#FBF7EE]">Siguiente →</a>
           )}
           <form method="GET" className="flex items-center gap-2">
-            <input type="date" name="fecha" aria-label="Fecha de los resultados" defaultValue={fechaActual} max={hoy} className="rounded-lg border border-white/15 bg-white px-3 py-2 font-mono text-sm text-[#10203A]" />
+            <input type="date" name="fecha" aria-label="Fecha de los resultados" defaultValue={fechaActual} max={hoy} className="rounded-lg border border-[#10203A]/15 bg-white px-3 py-2 font-mono text-sm text-[#10203A]" />
             <button type="submit" className="shrink-0 rounded-lg px-3 py-2 font-mono text-sm font-bold text-white" style={{ backgroundColor: COLOR_VERDE_RD }}>Ver</button>
           </form>
           {esHoy ? null : (
@@ -583,10 +583,10 @@ export function PizarronDelDia(props: { loterias: Loteria[]; fechaSeleccionada: 
 
   function renderTarjeta(t: TarjetaLoteria, i: number) {
     return (
-      <div key={i} className="mb-3 break-inside-avoid rounded-xl border border-[#10203A]/10 bg-white p-4">
+      <div key={i} className="mb-3 break-inside-avoid rounded-xl border border-[#E6E3DB] bg-white p-4">
         {/* El nombre lleva a la pagina principal de la loteria (ej. /leidsa), que es la
             que debe salir en Google para "resultados leidsa"; los numeros llevan al dia. */}
-        <a href={"/" + t.loteriaSlug} className="mb-2 inline-block truncate rounded px-2 py-0.5 text-base font-bold text-white hover:underline" style={{ backgroundColor: COLOR_VERDE_PRESIDENTE }}>{t.loteria}</a>
+        <a href={"/" + t.loteriaSlug} className="mb-2 inline-block truncate text-base font-bold text-[#10203A] hover:underline">{t.loteria} ›</a>
         <div className="flex flex-col gap-3">
           {t.filas.map(function (fila, j) {
             const colorPorPosicion = COLOR_POR_POSICION_SORTEOS[fila.sorteoId];
@@ -643,19 +643,19 @@ export function PizarronDelDia(props: { loterias: Loteria[]; fechaSeleccionada: 
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#10203A]">
-      <div className="p-5 pb-3 sm:p-6 sm:pb-4">
-        <p className="mb-1 font-mono text-xs font-semibold text-[#FFD166]">● En vivo · {fechaTitulo}</p>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white sm:text-3xl">
+    <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-[#F6F5F1]">
+      <div className="p-4 pb-3 sm:p-5 sm:pb-4">
+        <p className="mb-1 font-mono text-xs font-semibold text-[#007A33]">● En vivo · {fechaTitulo}</p>
+        <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#10203A] sm:text-2xl">
           ¿Qué salió {fechaSeleccionada === hoyISO() ? "hoy" : "ese día"}?
         </h2>
-        <p className="mt-1 text-sm text-white/70">Toca una lotería abajo para ver más resultados.</p>
+        <p className="mt-1 text-sm text-[#5C6B78]">Toca una lotería para ver más resultados.</p>
       </div>
 
       <NavegacionFechaMovil fechaActual={fechaSeleccionada} />
 
       {tarjetasBase.length === 0 ? (
-        <p className="mx-5 mb-5 rounded-xl bg-white/10 px-4 py-4 text-base text-white sm:mx-6">
+        <p className="mx-5 mb-5 rounded-xl bg-white px-4 py-4 text-base text-[#10203A] sm:mx-6">
           Todavía no hay resultados publicados para este día.
         </p>
       ) : (

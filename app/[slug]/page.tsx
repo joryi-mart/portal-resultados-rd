@@ -295,7 +295,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
   ]);
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script
           type="application/ld+json"
@@ -303,35 +303,35 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
         />
       ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(migas) }} />
-      <header className="bg-[#10203A] px-6 py-5 sm:px-10 sm:py-8">
+      <header className="px-4 pt-5 sm:px-10 sm:pt-8">
         <div className="mx-auto max-w-3xl">
-          <a href="/" className="font-mono text-sm text-[#E7A63C] hover:underline">← Ver todas las loterías</a>
+          <a href="/" className="text-sm font-semibold text-[#4A5663] hover:underline">‹ Todas las loterías</a>
           {params.slug === "haiti" ? (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
-              <span className="rounded-full bg-[#E7A63C] px-3 py-1 text-[#10203A]">🇩🇴 Español</span>
-              <a href="/fr/haiti" hrefLang="fr" className="rounded-full border border-white/25 px-3 py-1 text-[#FBF7EE] hover:bg-white/10">🇫🇷 Français</a>
+              <span className="rounded-full bg-[#10203A] px-3 py-1 text-white">🇩🇴 Español</span>
+              <a href="/fr/haiti" hrefLang="fr" className="rounded-full border border-[#E0DDD4] bg-white px-3 py-1 text-[#10203A]">🇫🇷 Français</a>
             </div>
           ) : null}
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Resultados de {loteriaData.nombre} hoy
           </h1>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-1 text-sm font-semibold text-[#5C6B78]">
             {sorteos.length} producto{sorteos.length === 1 ? "" : "s"} · resultados de hoy
           </p>
           {params.slug === "anguila" && sorteos.length > 0 ? (
-            <p className="mt-3 max-w-xl font-mono text-sm font-bold text-[#E7A63C]">
+            <p className="mt-3 max-w-xl text-sm font-semibold text-[#5C6B78]">
               Sortea {sorteos.map(function (s) { return s.hora_sorteo ? formatearHora12(s.hora_sorteo) : null; }).filter(Boolean).join(" · ")}
             </p>
           ) : null}
           {["new-york", "florida", "loterias-americanas"].includes(params.slug) && sorteos.length > 0 ? (
-            <p className="mt-3 max-w-xl font-mono text-sm font-bold text-[#E7A63C]">
+            <p className="mt-3 max-w-xl text-sm font-semibold text-[#5C6B78]">
               {sorteos.map(function (s) { return s.hora_sorteo ? `${s.nombre}: ${formatearHora12(s.hora_sorteo)}` : null; }).filter(Boolean).join(" · ")}
             </p>
           ) : null}
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-6 py-6 sm:px-10 sm:py-10">
+      <main className="mx-auto max-w-3xl px-4 py-5 sm:px-10 sm:py-8">
         {/* Los resultados van primero (5-dic-2026): en el celular la gente veia
             titulo, botones, regalia y buscador antes del primer numero. */}
         {sorteos.length === 0 ? (
@@ -356,7 +356,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
               const hayDatosSuficientes = sorteosContados >= 5;
 
               return (
-                <div key={sorteo.id} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+                <div key={sorteo.id} className="rounded-2xl border border-[#E6E3DB] bg-white p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div>
                       {/* Cada juego como subtitulo (h2): la gente busca cada sorteo por su
@@ -485,6 +485,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
         )}
 
         {sorteos.length > 0 ? (
+          <div id="avisos" className="scroll-mt-20">
           <CompartirYAvisos
             pagina="loteria"
             tituloAviso={`¿Te avisamos cuando salga ${loteriaData.nombre}?`}
@@ -501,6 +502,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
               return `🎯 Resultados de ${loteriaData.nombre} — La Bankera RD\n\n${lineas ? lineas + "\n\n" : ""}Míralos aquí 👉 https://labankerard.com/${params.slug}`;
             })()}
           />
+          </div>
         ) : null}
 
         <div className="mt-8">

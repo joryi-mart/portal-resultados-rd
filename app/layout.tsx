@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#10203A",
+  themeColor: "#FFFFFF",
 };
 
 // WebSite + Organization: la organizacion (nombre, logo y redes) ayuda a que
@@ -105,14 +105,20 @@ export default function RootLayout({
         ></script>
       </head>
       <body className="min-h-full flex flex-col">
-        <div className="sticky top-0 z-50 border-b border-white/10 bg-[#10203A] px-4 py-2 shadow-md sm:px-8">
+        {/* Encabezado claro y minimalista (5-dic-2026). */}
+        <div className="sticky top-0 z-50 border-b border-[#E6E3DB] bg-white px-4 py-1.5 sm:px-8">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <a href="/" className="flex items-center gap-2">
-              <Image src="/logo-circulo.png" alt="Logo de La Bankera RD" width={24} height={24} className="h-6 w-6" priority />
-              <span className="text-base font-bold leading-none text-[#FBF7EE]">
-                La Bankera<span className="text-[#E7A63C]">RD</span>
+              <Image src="/logo-circulo.png" alt="Logo de La Bankera RD" width={28} height={28} className="h-7 w-7" priority />
+              <span className="text-lg font-bold leading-none text-[#10203A]">
+                La Bankera<span className="text-[#B7791F]">RD</span>
               </span>
-              <Image src="/bandera-rd.svg" alt="Bandera de República Dominicana" width={24} height={16} className="h-4 w-6" />
+            </a>
+            <a href="/buscador" aria-label="Buscar un número" className="flex h-11 w-11 items-center justify-center rounded-full text-[#10203A] hover:bg-[#F6F5F1]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
             </a>
           </div>
         </div>

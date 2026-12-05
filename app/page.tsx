@@ -1,6 +1,5 @@
 import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
 import { inicioSorteoISO } from "@/lib/eventoSorteo";
-import Image from "next/image";
 import { Suspense } from "react";
 
 // 180s en vez de 60s: la portada no tiene refresco automatico como
@@ -22,9 +21,9 @@ export const metadata = {
   alternates: { canonical: "https://labankerard.com" },
 };
 import { supabase } from "@/lib/supabase";
-import NavPildoras from "./NavPildoras";
 import SeccionExplorar, { IconoCalculadora } from "./SeccionExplorar";
-import { PildoraEstado, PanelSuperiorConFecha, ResultadosPortada } from "./PortadaCliente";
+import { ResultadosPortada } from "./PortadaCliente";
+import { slugSorteo } from "@/lib/slug";
 import {
   hoyISO,
   formatearFechaTitulo,
@@ -32,8 +31,9 @@ import {
   COLOR_AZUL,
   COLOR_TEXTO_SECUNDARIO,
   COLOR_VERDE_RD,
-  PanelSuperior,
   PizarronDelDia,
+  formatearHora12,
+  horaSorteoEfectiva,
   type Loteria,
   type UltimoResultado,
 } from "./componentesResultados";
@@ -75,14 +75,6 @@ export default async function Home() {
   const loterias = loteriasResult.data;
   const error = loteriasResult.error;
 
-  const cambiosResult = await supabase
-    .from("tipo_cambio")
-    .select("*")
-    .in("moneda_origen", ["USD", "EUR"])
-    .eq("moneda_destino", "DOP")
-    .order("fecha", { ascending: false })
-    .limit(2);
-  const cambios = cambiosResult.data || [];
 
   // Sorteos que la fuente de datos ya no ofrece (descontinuados o renombrados).
   // Se ocultan aquí en vez de borrarlos de la base de datos, para no perder el historial.
@@ -188,67 +180,119 @@ export default async function Home() {
     : (ultimosResultados[0]?.fecha || hoy);
   const resumenRelleno = ultimosResultados.filter(function (r) { return r.fecha === fechaResumenRelleno; });
 
+  // Diseno minimalista (5-dic-2026): "Lo ultimo que salio" y "Lo que falta hoy"
+  // arriba, como hacen las paginas de loteria mas visitadas.
+  const deHoy = ultimosResultados.filter(function (r) { return r.fecha === hoy; });
+  const loUltimo = (deHoy.length > 0 ? deHoy : ultimosResultados).slice(0, 8);
+  const minutosAhora = hoyRD.getUTCHours() * 60 + hoyRD.getUTCMinutes();
+  const letraHoy = ["D", "L", "M", "X", "J", "V", "S"][hoyRD.getUTCDay()];
+  type Falta = { loteriaNombre: string; loteriaSlug: string; sorteoNombre: string; hora: string };
+  const loQueFalta: Falta[] = [];
+  listaLoterias.forEach(function (l: Loteria) {
+    (l.sorteos || []).forEach(function (s) {
+      if (!s.hora_sorteo) return;
+      const dias = (s.dias_semana || "").split(",").map(function (d: string) { return d.trim(); }).filter(Boolean);
+      if (dias.length > 0 && !dias.includes(letraHoy)) return;
+      if ((s.resultados || []).some(function (r) { return r.fecha === hoy; })) return;
+      const hora = horaSorteoEfectiva(s.id, s.hora_sorteo, hoy).slice(0, 5);
+      const [hh, mm] = hora.split(":").map(Number);
+      if (hh * 60 + mm < minutosAhora - 20) return;
+      loQueFalta.push({ loteriaNombre: l.nombre, loteriaSlug: l.slug, sorteoNombre: s.nombre, hora: hora });
+    });
+  });
+  loQueFalta.sort(function (a, b) { return a.hora.localeCompare(b.hora); });
+  const CHIPS = listaLoterias.slice(0, 6).map(function (l: Loteria) { return { nombre: l.nombre.replace(/^Lotería /, ""), slug: l.slug }; });
+
   return (
-    <div id="top" className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div id="top" className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }}
         />
       ) : null}
-      <header className="relative overflow-hidden bg-[#10203A] px-4 py-3 sm:px-10 sm:py-4">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#FBF7EE 1px, transparent 1px)", backgroundSize: "18px 18px" }} />
-        <Image
-          src="/tambora.png"
-          alt="Tambora dominicana pintada con la bandera de República Dominicana"
-          width={144}
-          height={144}
-          className="pointer-events-none absolute right-3 -top-2 hidden h-20 w-20 object-contain sm:block lg:right-8 lg:h-24 lg:w-24"
-          style={{ transform: "rotate(-30deg)", filter: "drop-shadow(0 0 1.5px #9AA5AF) drop-shadow(0 0 1.5px #9AA5AF) drop-shadow(0 4px 8px rgba(0,0,0,0.35))" }}
-        />
-        <div className="relative mx-auto max-w-7xl">
-          {/* Encabezado compacto: el logo ya esta en la barra fija de arriba
-              (layout), asi que aqui solo van el titulo y una linea de datos.
-              Asi los resultados quedan mas arriba en el celular. */}
-          <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <h1 className="text-center text-base font-bold leading-snug text-[#FBF7EE] sm:text-left sm:text-lg">
-              Resultados de loterías dominicanas hoy en vivo
-            </h1>
-            <Suspense
-              fallback={
-                <div className="hidden items-center gap-2 self-start rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#E7A63C] sm:mr-24 sm:flex sm:self-auto lg:mr-28">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#E4573D]" />
-                  En vivo · {fechaTitulo}
-                </div>
-              }
-            >
-              <PildoraEstado hoy={hoy} />
-            </Suspense>
+      <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-8">
+        <p className="text-sm font-semibold capitalize text-[#5C6B78]">{fechaTitulo}</p>
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold leading-tight text-[#10203A] sm:text-4xl">
+          Loterías dominicanas de hoy
+        </h1>
+        {horaUltimoResultado ? (
+          <p className="mt-1 text-sm text-[#5C6B78]">Último resultado a las {horaUltimoResultado}</p>
+        ) : null}
+        <nav aria-label="Elegir lotería" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          {CHIPS.map(function (c) {
+            return (
+              <a key={c.slug} href={"/" + c.slug} className="shrink-0 rounded-full border border-[#E0DDD4] bg-white px-4 py-2 text-sm font-semibold text-[#10203A] hover:border-[#10203A]">
+                {c.nombre}
+              </a>
+            );
+          })}
+          <a href="/loterias" className="shrink-0 rounded-full bg-[#10203A] px-4 py-2 text-sm font-bold text-white">Todas</a>
+        </nav>
+      </div>
+
+      <main className="mx-auto max-w-5xl px-4 pb-6 pt-5 sm:px-8">
+        <section className="mb-6">
+          <h2 className="mb-3 text-base font-bold text-[#10203A]">{deHoy.length > 0 ? "Lo último que salió" : "Los últimos resultados"}</h2>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            {loUltimo.map(function (r) {
+              const numeros = r.numeros.split("-");
+              return (
+                <a
+                  key={r.sorteoId + r.fecha}
+                  href={"/" + r.loteriaSlug + "/sorteo/" + slugSorteo(r.sorteoNombre)}
+                  className="flex flex-col gap-2 rounded-2xl border border-[#E6E3DB] bg-white p-3.5 hover:border-[#10203A]/40"
+                >
+                  <span className="text-xs font-bold text-[#5C6B78]">{r.horaSorteo ? formatearHora12(horaSorteoEfectiva(r.sorteoId, r.horaSorteo, r.fecha)) : ""}</span>
+                  <span className="text-[15px] font-bold leading-tight text-[#10203A]">{r.sorteoNombre}</span>
+                  <span className="text-xs text-[#5C6B78]">{r.loteriaNombre}</span>
+                  <span className="flex flex-wrap gap-1.5">
+                    {numeros.slice(0, 6).map(function (n, k) {
+                      return (
+                        <span
+                          key={k}
+                          className={"flex h-9 w-9 items-center justify-center rounded-full font-[family-name:var(--font-display)] text-[15px] font-bold " + (k === 0 ? "bg-[#E7A63C] text-[#10203A]" : "bg-[#10203A] text-white")}
+                        >
+                          {n}
+                        </span>
+                      );
+                    })}
+                    {numeros.length > 6 ? <span className="self-center text-xs font-bold text-[#5C6B78]">+{numeros.length - 6}</span> : null}
+                  </span>
+                </a>
+              );
+            })}
           </div>
-          <Suspense fallback={<PanelSuperior cambios={cambios} fechaActual={hoy} horaUltimoResultado={horaUltimoResultado} />}>
-            <PanelSuperiorConFecha cambios={cambios} hoy={hoy} horaUltimoResultado={horaUltimoResultado} />
-          </Suspense>
-        </div>
-      </header>
+        </section>
 
-      <NavPildoras
-        loterias={listaLoterias.map(function (l: Loteria) {
-          return { nombre: l.nombre, slug: l.slug };
-        })}
-      />
+        {loQueFalta.length > 0 ? (
+          <section className="mb-6">
+            <h2 className="mb-3 text-base font-bold text-[#10203A]">Lo que falta hoy</h2>
+            <div className="divide-y divide-[#EFECE5] rounded-2xl border border-[#E6E3DB] bg-white">
+              {loQueFalta.slice(0, 5).map(function (x) {
+                return (
+                  <div key={x.loteriaSlug + x.sorteoNombre} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-[15px] font-bold text-[#10203A]">{x.sorteoNombre}</p>
+                      <p className="text-sm text-[#5C6B78]">{x.loteriaNombre} · {formatearHora12(x.hora)}</p>
+                    </div>
+                    <a href={"/" + x.loteriaSlug + "#avisos"} className="flex min-h-[40px] shrink-0 items-center rounded-full border border-[#10203A] px-4 text-sm font-bold text-[#10203A] hover:bg-[#10203A] hover:text-white">
+                      Avísame
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ) : null}
 
-      <main className="mx-auto max-w-7xl px-4 pb-6 pt-3 sm:px-8 sm:pt-4 lg:px-12">
-        {/* Buscador destacado: es la segunda pagina mas vista del sitio
-            (Analytics, oct-2026). Va arriba de los resultados, en una franja
-            delgada, porque el bloque de resultados es muy largo y debajo de
-            el casi nadie lo veria. Se usa sin salir de la portada. */}
         <form
           action="/buscador"
           method="get"
-          className="mb-4 flex flex-col gap-2 rounded-2xl border-2 border-[#E7A63C] bg-white px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5"
+          className="mb-8 flex flex-col gap-2 rounded-2xl bg-[#10203A] p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5"
         >
-          <label htmlFor="numero-portada" className="text-lg font-extrabold text-[#10203A] sm:shrink-0">
-            🔎 ¿Salió tu número? <span className="hidden font-semibold text-[#2E3B48] sm:inline">Mira cuándo salió por última vez</span>
+          <label htmlFor="numero-portada" className="text-base font-bold text-white sm:shrink-0">
+            ¿Salió tu número? <span className="font-normal text-white/75">Mira cuándo salió por última vez</span>
           </label>
           <div className="flex flex-1 gap-2">
             <input
@@ -260,13 +304,14 @@ export default async function Home() {
               maxLength={2}
               required
               placeholder="Ej: 27"
-              className="h-12 w-full min-w-0 rounded-xl border-2 border-[#10203A]/20 bg-white px-4 text-center font-mono text-2xl font-bold text-[#10203A] placeholder:text-[#7B858F] focus:border-[#E7A63C] focus:outline-none sm:max-w-[160px]"
+              className="h-12 w-full min-w-0 rounded-xl border-0 bg-white px-4 text-center font-mono text-xl font-bold text-[#10203A] placeholder:text-[#7B858F] focus:outline-none focus:ring-2 focus:ring-[#E7A63C] sm:max-w-[160px]"
             />
-            <button type="submit" className="h-12 shrink-0 rounded-xl bg-[#10203A] px-6 text-lg font-extrabold text-[#FBF7EE] hover:opacity-90">
+            <button type="submit" className="h-12 shrink-0 rounded-xl bg-[#E7A63C] px-6 text-base font-bold text-[#10203A] hover:opacity-90">
               Buscar
             </button>
           </div>
         </form>
+
 
         <Suspense
           fallback={
