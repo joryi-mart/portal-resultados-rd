@@ -109,7 +109,7 @@ export default async function LoteriasPage(props: { searchParams: Promise<{ fech
   }
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script
           type="application/ld+json"

@@ -314,19 +314,19 @@ export default async function PaginaSorteo(props: { params: Promise<{ slug: stri
   ]);
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
       ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(migas) }} />
 
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <a href={"/" + params.slug} className="font-mono text-sm text-[#E7A63C] hover:underline">← Volver a {loteria.nombre}</a>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <a href={"/" + params.slug} className="text-sm font-semibold text-[#4A5663] hover:underline">← Volver a {loteria.nombre}</a>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             {sorteo.nombre}
           </h1>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-sm text-[#5C6B78]">
             {descontinuado
               ? `${loteria.nombre} · Ya no se juega`
               : `${loteria.nombre} · ${sorteo.hora_sorteo ? horaParaTitulo(horaSorteoEfectiva(sorteo.id, sorteo.hora_sorteo, hoy)) + " en RD" + (esEEUU ? ` (${horaEnNuevaYork(sorteo.hora_sorteo, hoy)} en Nueva York)` : "") : "Hora por confirmar"} · ${formatearDias(sorteo.dias_semana)}`}
@@ -343,7 +343,7 @@ export default async function PaginaSorteo(props: { params: Promise<{ slug: stri
                 {loteria.nombre} dejó de realizar el sorteo {sorteo.nombre}, así que no hay resultados nuevos. Abajo tienes los sorteos que {loteria.nombre} sí realiza, con su último resultado.
               </p>
             </div>
-            <div className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+            <div className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
               <h2 className="mb-3 font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">Sorteos actuales de {loteria.nombre}</h2>
               <div className="flex flex-col">
                 {sorteosActuales.map(function (s) {
@@ -367,7 +367,7 @@ export default async function PaginaSorteo(props: { params: Promise<{ slug: stri
             </div>
           </div>
         ) : (
-        <div className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+        <div className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
           {ultimoAnterior ? (
             <>
               <p className="mb-3 font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">Último resultado: {cuandoFue(ultimoAnterior.fecha, sorteo.hora_sorteo) ? cuandoFue(ultimoAnterior.fecha, sorteo.hora_sorteo) + ", " + fechaEnTexto(ultimoAnterior.fecha, false) : <span className="capitalize">{fechaEnTexto(ultimoAnterior.fecha, false)}</span>}</p>
@@ -451,7 +451,7 @@ export default async function PaginaSorteo(props: { params: Promise<{ slug: stri
         ) : null}
 
         {ultimosResultados.length > 0 ? (
-          <div className="mt-8 rounded-xl border border-[#10203A]/15 bg-white p-5">
+          <div className="mt-8 rounded-2xl border border-[#E6E3DB] bg-white p-5">
             <h2 className="mb-3 font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">{sorteo.nombre}: últimos 7 días</h2>
             <div className="flex flex-col">
               {ultimosResultados.map(function (r, i) {
@@ -473,7 +473,7 @@ export default async function PaginaSorteo(props: { params: Promise<{ slug: stri
         ) : null}
 
         {!descontinuado ? (
-        <div className="mt-8 rounded-xl border border-[#10203A]/15 bg-white p-5">
+        <div className="mt-8 rounded-2xl border border-[#E6E3DB] bg-white p-5">
           <h2 className="mb-3 font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">Sobre {sorteo.nombre}</h2>
           <ul className="flex flex-col gap-2.5 text-base leading-relaxed text-[#2E3B48]">
             {sorteo.hora_sorteo ? (

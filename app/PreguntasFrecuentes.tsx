@@ -24,7 +24,7 @@ export default function PreguntasFrecuentes({ preguntas, titulo = "Preguntas fre
         {preguntas.map((p) => (
           <div
             key={p.pregunta}
-            className="rounded-xl border border-[#10203A]/15 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-[#E6E3DB] bg-white p-4 shadow-sm"
           >
             <p className="text-sm font-semibold text-[#10203A]">{p.pregunta}</p>
             <p className="mt-1 text-sm text-[#5C6B78]">{p.respuesta}</p>

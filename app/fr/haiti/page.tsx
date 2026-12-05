@@ -82,7 +82,7 @@ const LOTS = ["1er lot", "2e lot", "3e lot"];
 function Tirage(props: { titre: string; heure: string; aujourdhui?: Resultado; dernier?: Resultado }) {
   const numeros = props.aujourdhui ? props.aujourdhui.numeros.split("-") : [];
   return (
-    <div className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+    <div className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">{props.titre}</p>
         <p className="shrink-0 font-mono text-base font-semibold" style={{ color: COLOR_TEXTO_SECUNDARIO }}>{props.heure}</p>
@@ -141,18 +141,18 @@ export default async function HaitiBoletFrancais() {
   const heuresHaiti = IDS_HAITI.map(function (id) { return heureHaiti(sorteo(id)?.hora_sorteo || "", hoy); }).filter(Boolean);
 
   return (
-    <div lang="fr" className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+    <div lang="fr" className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-            <a href="/haiti" hrefLang="es" className="rounded-full border border-white/25 px-3 py-1 text-[#FBF7EE] hover:bg-white/10">🇩🇴 Español</a>
+            <a href="/haiti" hrefLang="es" className="rounded-full border border-[#E0DDD4] px-3 py-1 text-[#10203A] hover:bg-[#F6F5F1]">🇩🇴 Español</a>
             <span className="rounded-full bg-[#E7A63C] px-3 py-1 text-[#10203A]">🇫🇷 Français</span>
           </div>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Résultats Haïti Bolet aujourd&apos;hui
           </h1>
-          <p className="mt-2 font-mono text-base text-[#D5DEEA]">{dateLongue(hoy)}</p>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-base text-[#5C6B78]">{dateLongue(hoy)}</p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#5C6B78]">
             Les 6 tirages du Haïti Bolet et les tirages New York, Florida et Georgia, mis à jour automatiquement tout au long de la journée. Toutes les heures sont à l&apos;heure d&apos;Haïti.
           </p>
         </div>

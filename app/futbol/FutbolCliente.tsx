@@ -135,7 +135,7 @@ export default function FutbolCliente() {
       <div
         key={noticia.id}
         onClick={abrirEnlace}
-        className="flex cursor-pointer gap-3 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm hover:shadow-md"
+        className="flex cursor-pointer gap-3 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm hover:shadow-md"
       >
         {noticia.image ? (
           <Image
@@ -216,7 +216,7 @@ export default function FutbolCliente() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE]">
+    <div className="min-h-screen bg-[#F6F5F1]">
       <NavPildoras />
       <div className="px-4 py-8 sm:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -292,7 +292,7 @@ export default function FutbolCliente() {
                 {tituloDelDia(fechaSeleccionada, LIGAS.find((l) => l.id === liga)?.nombre || "liga")}
               </h2>
               {juegos.length > 0 ? (
-                <div className="overflow-x-auto rounded-xl border border-[#10203A]/15 bg-white">
+                <div className="overflow-x-auto rounded-2xl border border-[#E6E3DB] bg-white">
                   <table className="w-full">
                     <tbody>{juegos.map(renderJuego)}</tbody>
                   </table>
@@ -322,7 +322,7 @@ export default function FutbolCliente() {
               <h2 className="mb-4 text-lg font-semibold text-[#10203A]">
                 📋 Tabla de posiciones
               </h2>
-              <div className="overflow-x-auto rounded-xl border border-[#10203A]/15 bg-white">
+              <div className="overflow-x-auto rounded-2xl border border-[#E6E3DB] bg-white">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-[#10203A]/10 text-left text-xs uppercase text-[#5C6B78]">

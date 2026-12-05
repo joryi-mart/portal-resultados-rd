@@ -16,11 +16,11 @@ export const metadata = {
 
 export default function ContactoPage() {
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Contacto
           </h1>
           <p className="mt-2 text-base text-[#E6ECF3]">

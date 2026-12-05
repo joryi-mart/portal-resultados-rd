@@ -38,14 +38,14 @@ const PRECIOS = [
 
 export default function PreciosCombustiblesPage() {
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-2xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Precio del Combustible en RD
           </h1>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-sm text-[#5C6B78]">
             Semana del {SEMANA_VIGENTE} · precio por galón, en pesos dominicanos (RD$)
           </p>
         </div>
@@ -59,7 +59,7 @@ export default function PreciosCombustiblesPage() {
           🎱 ¿Ya viste los resultados de la lotería de hoy? Consulta Nacional, Leidsa, Real y más.
         </a>
 
-        <div className="rounded-xl border border-[#10203A]/15 bg-white">
+        <div className="rounded-2xl border border-[#E6E3DB] bg-white">
           {PRECIOS.map(function (p, i) {
             return (
               <div key={i} className="flex items-center justify-between gap-3 border-t border-[#10203A]/8 px-5 py-4 first:border-t-0">

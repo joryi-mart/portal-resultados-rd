@@ -92,18 +92,18 @@ export default function JuegosDeLoteriaRealPage() {
   };
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             ¿Cómo funcionan los juegos de Lotería Real?
           </h1>
-          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#E7A63C] sm:text-base">
+          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#4A5663] sm:text-base">
             Página informativa no oficial de lotería
           </p>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-sm text-[#5C6B78]">
             Quiniela Real, Tu Fecha, Loto Pool, Nueva Yol Real, Loto Real, Chance Real y Súper Palé Real, explicados uno por uno.
           </p>
         </div>
@@ -126,7 +126,7 @@ export default function JuegosDeLoteriaRealPage() {
         <div className="mb-8 flex flex-col gap-4">
           {JUEGOS.map(function (j) {
             return (
-              <div key={j.nombre} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+              <div key={j.nombre} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                 <h2 className="mb-2 font-[family-name:var(--font-display)] text-xl font-bold" style={{ color: COLOR_AZUL }}>
                   {j.nombre}
                 </h2>

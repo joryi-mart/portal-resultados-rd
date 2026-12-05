@@ -82,17 +82,17 @@ export default async function EnDirecto() {
   const atrasados = proximos.filter(function (s) { return s.hora < horaActual; });
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <Refrescar />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
           <p className="flex items-center gap-2 font-mono text-sm font-semibold text-[#FFD166]">
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#E4573D]" /> En directo · {formatearFechaTitulo(hoy)}
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Loterías dominicanas en directo
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#D5DEEA]">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[#5C6B78]">
             Los números de hoy en el orden en que van saliendo, el más nuevo arriba. Esta página se actualiza sola cada minuto.
           </p>
         </div>
@@ -106,7 +106,7 @@ export default async function EnDirecto() {
             Últimos resultados de hoy <span className="font-mono text-base font-semibold" style={{ color: TEXTO }}>({resultados.length})</span>
           </h2>
           {resultados.length === 0 ? (
-            <p className="rounded-xl border border-[#10203A]/15 bg-white p-5 text-base" style={{ color: TEXTO }}>
+            <p className="rounded-2xl border border-[#E6E3DB] bg-white p-5 text-base" style={{ color: TEXTO }}>
               Todavía no ha salido ningún sorteo hoy. Los primeros resultados llegan en la mañana.
             </p>
           ) : (
@@ -149,7 +149,7 @@ export default async function EnDirecto() {
           {pendientes.length === 0 && atrasados.length === 0 ? (
             <p className="text-base" style={{ color: TEXTO }}>Ya salieron todos los sorteos de hoy. Mañana temprano empiezan los nuevos.</p>
           ) : (
-            <div className="overflow-hidden rounded-xl border border-[#10203A]/15 bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
               {[...atrasados, ...pendientes].map(function (s) {
                 const esperando = s.hora < horaActual;
                 return (

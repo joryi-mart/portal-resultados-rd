@@ -57,15 +57,15 @@ export default function HistoriaLoteriaNacionalPage() {
   };
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Historia de la Lotería Nacional Dominicana
           </h1>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-sm text-[#5C6B78]">
             De una obra de caridad en 1882, a la lotería más antigua del país.
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function HistoriaLoteriaNacionalPage() {
         <div className="mb-8 flex flex-col gap-4">
           {LINEA_DE_TIEMPO.map(function (item) {
             return (
-              <div key={item.año} className="flex gap-4 rounded-xl border border-[#10203A]/15 bg-white p-5">
+              <div key={item.año} className="flex gap-4 rounded-2xl border border-[#E6E3DB] bg-white p-5">
                 <div
                   className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-mono text-sm font-bold text-white"
                   style={{ backgroundColor: COLOR_VERDE_RD }}

@@ -136,17 +136,17 @@ function PillCategoria(props: {
     <div ref={contenedorRef} className="relative shrink-0">
       <div
         className={
-          "flex items-stretch overflow-hidden whitespace-nowrap rounded-lg text-base font-bold text-white " +
-          (activo ? "bg-[#00994A]" : "bg-[#007A33]")
+          "flex items-stretch overflow-hidden whitespace-nowrap rounded-full border text-sm font-semibold " +
+          (activo ? "border-[#10203A] bg-[#10203A] text-white" : "border-[#E0DDD4] bg-white text-[#10203A]")
         }
       >
         {href ? (
-          <a href={href} className="flex items-center gap-2 py-2.5 pl-5 pr-2 hover:bg-[#00994A]">
+          <a href={href} className="flex items-center gap-2 py-2 pl-4 pr-2">
             {icono}
             {etiqueta}
           </a>
         ) : (
-          <span className="flex items-center gap-2 py-2.5 pl-5 pr-2 text-white/50">
+          <span className="flex items-center gap-2 py-2 pl-4 pr-2 opacity-50">
             {icono}
             {etiqueta}
           </span>
@@ -154,7 +154,7 @@ function PillCategoria(props: {
         <button
           onClick={onAlternar}
           aria-label={"Ver más opciones de " + etiqueta}
-          className="flex items-center border-l border-white/20 px-2.5 hover:bg-[#00994A]"
+          className="flex items-center border-l border-current/20 px-2.5"
         >
           <IconoFlecha />
         </button>

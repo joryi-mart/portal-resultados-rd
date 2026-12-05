@@ -170,7 +170,7 @@ export default function BeisbolCliente() {
     return (
       <div
         key={jugador.id}
-        className="rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm"
+        className="rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm"
       >
         <div className="mb-2 flex items-center gap-2">
           <Image
@@ -217,7 +217,7 @@ export default function BeisbolCliente() {
       <div
         key={noticia.id}
         onClick={abrirEnlace}
-        className="flex cursor-pointer gap-3 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm hover:shadow-md"
+        className="flex cursor-pointer gap-3 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm hover:shadow-md"
       >
         {noticia.image ? (
           <Image
@@ -360,7 +360,7 @@ export default function BeisbolCliente() {
           return (
             <div key={indice + "-" + div.division}>
               <p className="mb-2 font-semibold text-[#10203A]">{div.division}</p>
-              <div className="overflow-x-auto rounded-xl border border-[#10203A]/15 bg-white">
+              <div className="overflow-x-auto rounded-2xl border border-[#E6E3DB] bg-white">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-[#10203A]/10 text-left text-xs uppercase text-[#5C6B78]">
@@ -413,7 +413,7 @@ export default function BeisbolCliente() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE]">
+    <div className="min-h-screen bg-[#F6F5F1]">
       <NavPildoras />
       <div className="px-4 py-8 sm:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -483,7 +483,7 @@ export default function BeisbolCliente() {
               {tituloDelDia(fechaSeleccionada)}
             </h2>
             {juegos.length > 0 ? (
-              <div className="rounded-xl border border-[#10203A]/15 bg-white">
+              <div className="rounded-2xl border border-[#E6E3DB] bg-white">
                 {juegos.map(renderJuego)}
               </div>
             ) : (
@@ -540,7 +540,7 @@ export default function BeisbolCliente() {
 
           <a
             href="/glorias-dominicanas-del-beisbol"
-            className="mb-10 flex items-center justify-between gap-3 rounded-xl border border-[#10203A]/15 bg-white p-5 shadow-sm hover:shadow-md"
+            className="mb-10 flex items-center justify-between gap-3 rounded-2xl border border-[#E6E3DB] bg-white p-5 shadow-sm hover:shadow-md"
           >
             <div>
               <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">🇩🇴 Glorias Dominicanas del Béisbol</p>
@@ -550,7 +550,7 @@ export default function BeisbolCliente() {
           </a>
 
           <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section id="jonrones" className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+            <section id="jonrones" className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
               <h2 className="mb-2 text-lg font-semibold text-[#10203A]">
                 🏆 Líderes en jonrones
               </h2>
@@ -562,7 +562,7 @@ export default function BeisbolCliente() {
               </div>
             </section>
 
-            <section id="pitchers" className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+            <section id="pitchers" className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
               <h2 className="mb-2 text-lg font-semibold text-[#10203A]">
                 🥇 Mejores pitchers (victorias)
               </h2>
@@ -594,7 +594,7 @@ export default function BeisbolCliente() {
                 return (
                   <div
                     key={e.id}
-                    className="rounded-xl border border-[#10203A]/15 bg-white p-4 shadow-sm"
+                    className="rounded-2xl border border-[#E6E3DB] bg-white p-4 shadow-sm"
                   >
                     <p className="font-semibold text-[#10203A]">{e.nombre}</p>
                     <p className="text-xs text-[#5C6B78]">{e.liga}</p>

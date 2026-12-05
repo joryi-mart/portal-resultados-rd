@@ -62,14 +62,14 @@ export default async function Resultados2026() {
   const primerDia = loterias.map(function (l) { return l.desde; }).sort()[0];
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-4xl">
-          <a href="/loterias" className="font-mono text-sm text-[#E7A63C] hover:underline">← Todas las loterías</a>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <a href="/loterias" className="text-sm font-semibold text-[#4A5663] hover:underline">← Todas las loterías</a>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Resultados de loterías dominicanas {ANIO}
           </h1>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#D5DEEA]">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#5C6B78]">
             El archivo de todos los números ganadores del año que hemos guardado: {totalGeneral.toLocaleString("es-DO")} resultados
             {primerDia ? ` desde el ${fechaLarga(primerDia)}` : ""}. Crece todos los días.
           </p>
@@ -82,7 +82,7 @@ export default async function Resultados2026() {
         <div className="grid gap-4 sm:grid-cols-2">
           {loterias.map(function (l) {
             return (
-              <section key={l.slug} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+              <section key={l.slug} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                 <h2 className="mb-1">
                   <a href={`/${l.slug}/historial`} className="inline-block rounded-lg px-2.5 py-1 font-[family-name:var(--font-display)] text-lg font-bold text-white hover:opacity-90" style={{ backgroundColor: COLOR_VERDE_PRESIDENTE }}>
                     {l.nombre} {ANIO}

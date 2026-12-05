@@ -145,7 +145,7 @@ function Categoria(props: { titulo: string; nota?: string; jugadores: Jugador[];
       <div className={"grid grid-cols-1 gap-4 " + (props.columnas || "md:grid-cols-2 xl:grid-cols-3")}>
         {props.jugadores.map(function (j) {
           return (
-            <div key={j.nombre} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+            <div key={j.nombre} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
               <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">{j.nombre}</h3>
               <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wide" style={{ color: COLOR_DORADO }}>{j.dato}</p>
               <p className="text-sm leading-relaxed" style={{ color: COLOR_TEXTO_SECUNDARIO }}>{j.texto}</p>
@@ -175,18 +175,18 @@ export default async function GloriasDominicanasPage() {
   };
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados) }} />
       <NavPildoras />
-      <header className="bg-[#10203A] px-4 py-8 sm:px-8 sm:py-10">
+      <header className="px-4 pt-5 pb-2 sm:px-8 sm:pt-6 pb-2">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-5xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-5xl">
             Glorias Dominicanas del Béisbol
           </h1>
-          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#E7A63C] sm:text-base">
+          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#4A5663] sm:text-base">
             Página informativa no oficial de béisbol
           </p>
-          <p className="mt-3 max-w-3xl text-sm text-[#D5DEEA] sm:text-base">
+          <p className="mt-3 max-w-3xl text-sm text-[#5C6B78] sm:text-base">
             Del Salón de la Fama a las estrellas que hoy están haciendo historia: el legado dominicano en las Grandes Ligas.
           </p>
         </div>

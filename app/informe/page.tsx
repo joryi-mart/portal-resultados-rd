@@ -16,11 +16,11 @@ export const metadata = {
 export default function InformesPage() {
   const meses = mesesDisponibles();
   return (
-    <div className={display.variable + " " + body.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">Informe del mes</h1>
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">Informe del mes</h1>
           <p className="mt-2 text-base text-[#E6ECF3]">Los números que más salieron cada mes en las loterías dominicanas</p>
         </div>
       </header>
@@ -33,7 +33,7 @@ export default function InformesPage() {
           {meses.map(function (m) {
             return (
               <li key={slugMes(m)}>
-                <a href={`/informe/${slugMes(m)}`} className="flex min-h-[56px] items-center justify-between rounded-xl border border-[#10203A]/15 bg-white px-5 text-lg font-bold capitalize text-[#10203A] hover:shadow-md">
+                <a href={`/informe/${slugMes(m)}`} className="flex min-h-[56px] items-center justify-between rounded-2xl border border-[#E6E3DB] bg-white px-5 text-lg font-bold capitalize text-[#10203A] hover:shadow-md">
                   <span>{nombreMes(m)}</span>
                   <span className="text-[#1E4D8C]">Ver informe →</span>
                 </a>

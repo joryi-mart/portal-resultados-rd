@@ -41,7 +41,7 @@ export default function NoticiasDeporte({
             href={noticia.url}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="flex gap-3 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm transition hover:shadow-md"
+            className="flex gap-3 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm transition hover:shadow-md"
           >
             {noticia.image ? (
               <Image

@@ -58,12 +58,12 @@ export default async function InformeMes(props: { params: Promise<{ mes: string 
   const textoCompartir = encodeURIComponent(`Mira los números que más salieron en ${nombre} en la lotería dominicana: ${url}`);
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-sm font-extrabold uppercase tracking-wide text-[#E7A63C]">Informe del mes</p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <p className="font-mono text-sm font-extrabold uppercase tracking-wide text-[#4A5663]">Informe del mes</p>
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Números más salidos en {nombre}
           </h1>
           <p className="mt-2 text-base text-[#E6ECF3]">Lotería Nacional, Leidsa, Loteka y Lotería Real</p>
@@ -89,7 +89,7 @@ export default async function InformeMes(props: { params: Promise<{ mes: string 
         <div className="mb-8 flex flex-col gap-6">
           {informe.map(function (l) {
             return (
-              <section key={l.slug} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+              <section key={l.slug} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <h2 className="font-[family-name:var(--font-display)] text-xl font-bold" style={{ color: COLOR_AZUL }}>{l.nombre}</h2>
                   <a href={`/${l.slug}`} className="text-sm font-bold underline" style={{ color: COLOR_AZUL }}>Resultados de hoy →</a>

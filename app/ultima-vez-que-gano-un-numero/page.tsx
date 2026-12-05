@@ -75,7 +75,7 @@ export default async function UltimaVezQueGanoPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE] text-[#10203A]">
+    <div className="min-h-screen bg-[#F6F5F1] text-[#10203A]">
       <NavPildoras />
 
       <main className="mx-auto max-w-4xl px-4 pb-10 pt-3 sm:px-8 sm:pt-4">
@@ -91,7 +91,7 @@ export default async function UltimaVezQueGanoPage() {
           <div className="mb-6 rounded-lg border border-[#E4573D]/40 bg-[#E4573D]/5 p-4 text-sm text-[#B23B26]">No pudimos cargar los datos: {error.message}</div>
         ) : null}
 
-        <div className="overflow-hidden rounded-xl border border-[#10203A]/15 bg-white">
+        <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-[#10203A]/10 bg-[#FBF7EE]" style={{ color: COLOR_TEXTO_SECUNDARIO }}>

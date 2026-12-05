@@ -26,7 +26,7 @@ export default function TarjetaJugadorDominicano({ jugador }: { jugador: Jugador
       href={urlFicha}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-3 rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm hover:shadow-md"
+      className="flex items-center gap-3 rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm hover:shadow-md"
     >
       <div className="relative h-12 w-12 shrink-0">
         <div className="absolute inset-0 flex items-center justify-center rounded-full bg-[#1E4D8C]/10 font-mono text-xs font-bold text-[#1E4D8C]">

@@ -101,7 +101,7 @@ export default function LidomCliente(props: { datos: DatosLidom | null }) {
       <div
         key={noticia.id}
         onClick={abrirEnlace}
-        className="flex cursor-pointer gap-3 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white p-3 shadow-sm hover:shadow-md"
+        className="flex cursor-pointer gap-3 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm hover:shadow-md"
       >
         {noticia.image ? (
           <Image
@@ -125,7 +125,7 @@ export default function LidomCliente(props: { datos: DatosLidom | null }) {
   }
 
   return (
-    <div className={display.className + " min-h-screen bg-[#FBF7EE]"}>
+    <div className={display.className + " min-h-screen bg-[#F6F5F1]"}>
       <NavPildoras />
       <div className="px-4 py-8 sm:px-8">
         <h1 className="mb-2 text-2xl font-bold text-[#10203A] sm:text-3xl">🇩🇴 LIDOM hoy: juegos, resultados y posiciones</h1>
@@ -147,7 +147,7 @@ export default function LidomCliente(props: { datos: DatosLidom | null }) {
                 {juegosHoy.map(function (j, i) {
                   const hayMarcador = j.carrerasVisitante !== null && j.carrerasLocal !== null && (j.estado === "Final" || j.estado === "Game Over" || j.estado === "Completed Early" || j.estado === "In Progress");
                   return (
-                    <div key={i} className="rounded-xl border border-[#10203A]/15 bg-white p-4 shadow-sm">
+                    <div key={i} className="rounded-2xl border border-[#E6E3DB] bg-white p-4 shadow-sm">
                       {hayMarcador ? (
                         <div className="flex flex-col gap-1">
                           <p className="flex items-center justify-between gap-3 text-base font-bold text-[#10203A]">
@@ -173,7 +173,7 @@ export default function LidomCliente(props: { datos: DatosLidom | null }) {
             {posiciones.length > 0 ? (
               <>
                 <h2 className="mb-4 text-lg font-semibold text-[#10203A]">🏆 Tabla de posiciones</h2>
-                <div className="mb-10 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white">
+                <div className="mb-10 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
                   <table className="w-full text-left text-sm">
                     <thead>
                       <tr className="border-b border-[#10203A]/10 bg-[#FBF7EE]" style={{ color: COLOR_TEXTO_SECUNDARIO }}>

@@ -159,7 +159,7 @@ export default async function ResumenPage(props: { searchParams: Promise<{ fecha
     eventosParaGoogle.length > 0 ? { "@context": "https://schema.org", "@graph": eventosParaGoogle } : null;
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script
           type="application/ld+json"
@@ -201,7 +201,7 @@ export default async function ResumenPage(props: { searchParams: Promise<{ fecha
                 const deTanda = filas.filter(function (f) { return f.tanda === t.id; });
                 if (deTanda.length === 0) return null;
                 return (
-                  <section key={t.id} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+                  <section key={t.id} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                     <h2 className="mb-3 font-[family-name:var(--font-display)] text-xl font-bold text-[#10203A]">
                       {fechaResumen === hoy ? t.titulo : t.tituloOtroDia}
                     </h2>

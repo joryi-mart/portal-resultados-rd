@@ -22,7 +22,7 @@ export default function Buscador() {
   }, [busqueda]);
 
   return (
-    <main className="min-h-screen bg-[#FBF7EE]">
+    <main className="min-h-screen bg-[#F6F5F1]">
       <NavPildoras />
       <div className="mx-auto max-w-2xl px-4 py-8 sm:px-8">
         <h1 className="mb-2 text-2xl font-bold text-[#10203A]">📍 Códigos Postales de República Dominicana</h1>
@@ -49,7 +49,7 @@ export default function Buscador() {
           className="mb-6 w-full rounded-lg border border-[#10203A]/20 px-4 py-3 text-base text-[#10203A]"
         />
 
-        <div className="rounded-xl border border-[#10203A]/15 bg-white">
+        <div className="rounded-2xl border border-[#E6E3DB] bg-white">
           {resultados.length === 0 ? (
             <p className="p-5 text-sm" style={{ color: COLOR_TEXTO_SECUNDARIO }}>No se encontró ninguna localidad con ese nombre.</p>
           ) : (

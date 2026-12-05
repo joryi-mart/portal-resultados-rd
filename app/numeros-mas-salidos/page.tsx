@@ -76,18 +76,18 @@ export default async function NumerosMasSalidosPage() {
     .sort()[0];
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Números Más Salidos
           </h1>
-          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#E7A63C] sm:text-base">
+          <p className="mt-2 font-mono text-sm font-extrabold uppercase tracking-wide text-[#4A5663] sm:text-base">
             Página informativa no oficial de lotería
           </p>
           {desdeMasAntigua ? (
-            <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+            <p className="mt-2 font-mono text-sm text-[#5C6B78]">
               Calculado con nuestros propios resultados guardados desde el {formatearFecha(desdeMasAntigua)}
             </p>
           ) : null}
@@ -123,7 +123,7 @@ export default async function NumerosMasSalidosPage() {
         <div className="mb-8 flex flex-col gap-6">
           {resultadosPorLoteria.map(function (l) {
             return (
-              <div key={l.slug} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+              <div key={l.slug} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                 <div className="mb-4 flex items-center justify-between">
                   <h2 className="font-[family-name:var(--font-display)] text-xl font-bold" style={{ color: COLOR_AZUL }}>
                     {l.nombre}

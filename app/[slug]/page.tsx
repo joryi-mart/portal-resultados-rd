@@ -605,7 +605,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
           <h2 className="mb-3 font-[family-name:var(--font-display)] text-xl font-bold text-[#10203A]">
             Horarios de los sorteos de {loteriaData.nombre}
           </h2>
-          <div className="rounded-xl border border-[#10203A]/15 bg-white">
+          <div className="rounded-2xl border border-[#E6E3DB] bg-white">
             {sorteos.map(function (s) {
               const horaDomingo = HORA_DOMINGO_SORTEOS[s.id];
               return (

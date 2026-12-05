@@ -282,7 +282,7 @@ export default async function PaginaResultadoFecha(props: { params: Promise<{ sl
   ]);
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       {datosEstructurados ? (
         <script
           type="application/ld+json"
@@ -290,13 +290,13 @@ export default async function PaginaResultadoFecha(props: { params: Promise<{ sl
         />
       ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(migas) }} />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="px-4 pt-5 pb-2 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <a href={"/" + params.slug} className="font-mono text-sm text-[#E7A63C] hover:underline">← Ver todos los resultados de {loteriaData.nombre}</a>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <a href={"/" + params.slug} className="text-sm font-semibold text-[#4A5663] hover:underline">← Ver todos los resultados de {loteriaData.nombre}</a>
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-[#10203A] sm:text-4xl">
             Resultados de {loteriaData.nombre} {esHoy ? "hoy, " + fechaLarga.replace(/ de \d{4}$/, "") : "del " + fechaLarga}
           </h1>
-          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+          <p className="mt-2 font-mono text-sm text-[#5C6B78]">
             {esHoy ? "Hoy, " : ""}{fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1)}
           </p>
         </div>
@@ -332,7 +332,7 @@ export default async function PaginaResultadoFecha(props: { params: Promise<{ sl
               const tamano = tamanoBolita(numeros.length);
 
               return (
-                <div key={sorteo.id} className="rounded-xl border border-[#10203A]/15 bg-white p-5">
+                <div key={sorteo.id} className="rounded-2xl border border-[#E6E3DB] bg-white p-5">
                   <h2 className="mb-1 font-[family-name:var(--font-display)] text-lg font-bold text-[#10203A]">
                     {sorteo.nombre}
                   </h2>

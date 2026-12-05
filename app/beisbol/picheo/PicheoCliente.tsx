@@ -166,7 +166,7 @@ export default function PicheoCliente() {
     const pitcherLocal = juego.teams.home.probablePitcher;
 
     return (
-      <div key={juego.gamePk} className="rounded-xl border border-[#10203A]/15 bg-white p-4">
+      <div key={juego.gamePk} className="rounded-2xl border border-[#E6E3DB] bg-white p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-xs font-semibold uppercase tracking-wide text-[#5C6B78]">
             {juego.status.detailedState} · {formatearHora(juego.gameDate)}
@@ -220,7 +220,7 @@ export default function PicheoCliente() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE]">
+    <div className="min-h-screen bg-[#F6F5F1]">
       <NavPildoras />
       <div className="px-4 py-8 sm:px-8">
         <div className="mb-6 flex items-center justify-between">

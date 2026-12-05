@@ -166,7 +166,7 @@ export default async function CiudadTurismoPage(props: { params: Promise<{ ciuda
   const lugaresCercanos = await buscarLugaresCercanos(ciudad.lat, ciudad.lon);
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8">

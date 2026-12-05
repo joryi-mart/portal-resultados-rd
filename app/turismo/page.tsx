@@ -35,14 +35,14 @@ export default function TurismoPage() {
   const destacado = destinoDelDia();
 
   return (
-    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#FBF7EE] font-[family-name:var(--font-body)] text-[#10203A]"}>
+    <div className={display.variable + " " + body.variable + " " + mono.variable + " min-h-screen bg-[#F6F5F1] font-[family-name:var(--font-body)] text-[#10203A]"}>
       <NavPildoras />
-      <header className="bg-[#10203A] px-6 py-10 sm:px-10">
+      <header className="px-4 pt-6 pb-2 sm:px-10">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#FBF7EE] sm:text-4xl">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#10203A] sm:text-4xl">
             Turismo en República Dominicana
           </h1>
-          <p className="mt-2 text-sm text-[#D5DEEA]">
+          <p className="mt-2 text-sm text-[#5C6B78]">
             Guías de qué ver y hacer, dónde alojarte y ecoturismo en los destinos más visitados del país
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function TurismoPage() {
               <a
                 key={c.slug}
                 href={"/turismo/" + c.slug}
-                className="group block overflow-hidden rounded-xl border border-[#10203A]/15 bg-white transition hover:border-[#007A33]/40 hover:shadow-lg"
+                className="group block overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white transition hover:border-[#007A33]/40 hover:shadow-lg"
               >
                 <div className="relative h-96 w-full overflow-hidden">
                   <Image

@@ -53,7 +53,7 @@ export default function EquipoLidomCliente(props: { equipoId: string }) {
       {detalle.ultimosJuegos.length > 0 ? (
         <>
           <h2 className="mb-3 text-lg font-semibold text-[#10203A]">📋 Últimos juegos</h2>
-          <div className="mb-10 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white">
+          <div className="mb-10 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
             {detalle.ultimosJuegos.map(function (j, i) {
               const gano = j.carrerasPropias > j.carrerasRival;
               return (
@@ -75,7 +75,7 @@ export default function EquipoLidomCliente(props: { equipoId: string }) {
       ) : (
         <>
           <h2 className="mb-3 text-lg font-semibold text-[#10203A]">📅 Próximos juegos</h2>
-          <div className="mb-10 overflow-hidden rounded-xl border border-[#10203A]/15 bg-white">
+          <div className="mb-10 overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white">
             {detalle.proximosJuegos.length === 0 ? (
               <p className="p-4 text-sm" style={{ color: COLOR_TEXTO_SECUNDARIO }}>
                 El calendario de la próxima temporada todavía no está publicado.

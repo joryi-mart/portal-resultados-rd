@@ -98,7 +98,7 @@ export default function Calculadora({ hoy }: { hoy: string }) {
         )}
       </div>
 
-      <div className="rounded-xl border border-[#10203A]/15 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-[#E6E3DB] bg-white p-5 sm:p-6">
         <label className="block">
           <span className="mb-1 block font-semibold">¿Cuánto ganas al mes?</span>
           <div className="flex items-center rounded-lg border border-[#10203A]/25 bg-[#FBF7EE] px-3 focus-within:border-[#1E4D8C]">
