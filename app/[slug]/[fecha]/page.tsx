@@ -296,8 +296,8 @@ export default async function PaginaResultadoFecha(props: { params: Promise<{ sl
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold text-[#FBF7EE] sm:text-4xl">
             Resultados de {loteriaData.nombre} {esHoy ? "hoy, " + fechaLarga.replace(/ de \d{4}$/, "") : "del " + fechaLarga}
           </h1>
-          <p className="mt-2 font-mono text-sm capitalize text-[#D5DEEA]">
-            {esHoy ? "Hoy, " : ""}{fechaLarga}
+          <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
+            {esHoy ? "Hoy, " : ""}{fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1)}
           </p>
         </div>
       </header>

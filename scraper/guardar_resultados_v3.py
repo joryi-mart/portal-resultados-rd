@@ -74,12 +74,9 @@ MAPEO_SORTEOS = {
     # 9:00 PM no se mapea aqui porque lo cubre guardar_anguila_extra.py.
     ("anguila", "Anguila 1:00 PM"): 126,
     ("anguila", "Anguila 6:00 PM"): 127,
-    ("haiti", "Haiti Bolet 9:30 AM"): 129,
-    ("haiti", "Haiti Bolet 10:30 AM"): 130,
-    ("haiti", "Haiti Bolet 11:30 AM"): 131,
-    ("haiti", "Haiti Bolet 5:30 PM"): 132,
-    ("haiti", "Haiti Bolet 6:30 PM"): 133,
-    ("haiti", "Haiti Bolet 7:30 PM"): 134,
+    # Haiti Bolet (129-134) ya NO se lee de aqui desde el 5-dic-2026: esta fuente
+    # quito los de la manana el 20-nov y desde el 23-nov pone los de la tarde con
+    # la hora equivocada. Ahora los guarda scraper/guardar_haiti_bolet.py (enloteria.com).
     ("sxm", "SXM Quiniela Dia"): 135,
     ("sxm", "SXM Quiniela Noche"): 136,
 }

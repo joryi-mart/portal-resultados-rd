@@ -4,7 +4,6 @@ import "./globals.css";
 import GoogleAnalytics from "./GoogleAnalytics";
 import RegistrarServiceWorker from "./RegistrarServiceWorker";
 import AvisoCookies from "./AvisoCookies";
-import InvitacionFacebook from "./InvitacionFacebook";
 import PieLoterias from "./PieLoterias";
 
 export const metadata: Metadata = {
@@ -115,26 +114,11 @@ export default function RootLayout({
               </span>
               <Image src="/bandera-rd.svg" alt="Bandera de República Dominicana" width={24} height={16} className="h-4 w-6" />
             </a>
-            <a
-              href="https://www.facebook.com/profile.php?id=1315560834976047"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Síguenos en Facebook"
-              className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#1464D8] px-3 py-1 text-xs font-bold text-white hover:bg-[#0F55B8]"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8h3.1z" />
-              </svg>
-              <span>
-                Síguenos<span className="hidden sm:inline"> en Facebook</span>
-              </span>
-            </a>
           </div>
         </div>
         {children}
         <PieLoterias />
         <AvisoCookies />
-        <InvitacionFacebook />
       </body>
     </html>
   );

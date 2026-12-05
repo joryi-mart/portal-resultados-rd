@@ -1,0 +1,29 @@
+name: Historial de Haiti Bolet (una sola vez)
+# Carga desde enloteria.com los resultados de Haiti Bolet que faltan desde el
+# 20-nov-2026 (la fuente vieja quito los de la manana) y corrige los de la
+# tarde, que desde el 23-nov la fuente vieja ponia en la hora equivocada.
+# Corre solo una vez al subir este archivo, o a mano desde la pestaña "Actions".
+on:
+  push:
+    paths:
+      - ".github/workflows/haiti-historial.yml"
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: "Cuantos dias hacia atras"
+        default: "18"
+
+jobs:
+  historial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r scraper/requirements.txt
+      - name: Cargar historial de Haiti Bolet
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python scraper/guardar_haiti_bolet.py --dias ${{ github.event.inputs.dias || '18' }}

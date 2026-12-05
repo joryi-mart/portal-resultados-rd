@@ -303,7 +303,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
         />
       ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(migas) }} />
-      <header className="bg-[#10203A] px-6 py-8 sm:px-10">
+      <header className="bg-[#10203A] px-6 py-5 sm:px-10 sm:py-8">
         <div className="mx-auto max-w-3xl">
           <a href="/" className="font-mono text-sm text-[#E7A63C] hover:underline">← Ver todas las loterías</a>
           {params.slug === "haiti" ? (
@@ -318,11 +318,6 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
           <p className="mt-2 font-mono text-sm text-[#D5DEEA]">
             {sorteos.length} producto{sorteos.length === 1 ? "" : "s"} · resultados de hoy
           </p>
-          {DESCRIPCIONES_LOTERIA[params.slug] ? (
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#D5DEEA]">
-              {DESCRIPCIONES_LOTERIA[params.slug]}
-            </p>
-          ) : null}
           {params.slug === "anguila" && sorteos.length > 0 ? (
             <p className="mt-3 max-w-xl font-mono text-sm font-bold text-[#E7A63C]">
               Sortea {sorteos.map(function (s) { return s.hora_sorteo ? formatearHora12(s.hora_sorteo) : null; }).filter(Boolean).join(" · ")}
@@ -336,94 +331,9 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-6 py-10 sm:px-10">
-        <NavPildoras />
-
-        <AvisoRegalia diasParaPago={diasParaRegalia()} pagina="loteria" />
-
-        <a
-          href="/buscador"
-          className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E7A63C]/40 bg-[#E7A63C]/10 px-4 py-2 text-sm font-semibold text-[#10203A] hover:bg-[#E7A63C]/20"
-        >
-          🔎 ¿Buscas un número en especial? Consulta cuándo fue la última vez que salió.
-        </a>
-
-        <div className="mb-6 flex flex-wrap gap-2">
-          <a href="/como-jugar-loteria" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-            ¿Cómo jugar quiniela, palé y tripleta?
-          </a>
-          {params.slug === "leidsa" ? (
-            <a href="/juegos-de-leidsa" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de Leidsa?
-            </a>
-          ) : null}
-          {params.slug === "nacional" ? (
-            <a href="/historia-loteria-nacional" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · Historia de la Lotería Nacional
-            </a>
-          ) : null}
-          {params.slug === "real" ? (
-            <a href="/juegos-de-loteria-real" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de Lotería Real?
-            </a>
-          ) : null}
-          {params.slug === "loteka" ? (
-            <a href="/juegos-de-loteka" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de Loteka?
-            </a>
-          ) : null}
-          {params.slug === "la-primera" ? (
-            <a href="/juegos-de-la-primera" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de La Primera?
-            </a>
-          ) : null}
-          {params.slug === "lotedom" ? (
-            <a href="/juegos-de-lotedom" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de LoteDom?
-            </a>
-          ) : null}
-          {params.slug === "la-suerte" ? (
-            <a href="/juegos-de-la-suerte-dominicana" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de La Suerte Dominicana?
-            </a>
-          ) : null}
-          {params.slug === "nacional" ? (
-            <a href="/juegos-de-la-loteria-nacional" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan los juegos de la Lotería Nacional?
-            </a>
-          ) : null}
-          {params.slug === "anguila" ? (
-            <a href="/que-es-anguila-lottery" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · Lotería de Anguila: horarios y cómo funciona
-            </a>
-          ) : null}
-          {params.slug === "sxm" ? (
-            <a href="/que-es-king-lottery-sint-maarten" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · King Lottery (Sint Maarten): cómo funciona
-            </a>
-          ) : null}
-          {params.slug === "haiti" ? (
-            <a href="/que-es-haiti-bolet" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Qué es el Haití Bolet?
-            </a>
-          ) : null}
-          {["new-york", "florida", "loterias-americanas"].includes(params.slug) ? (
-            <a href="/guia-loterias-americanas" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Cómo funcionan las loterías americanas?
-            </a>
-          ) : null}
-          {["powerball", "mega-millions"].includes(params.slug) ? (
-            <a href="/como-jugar-powerball" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · Cómo jugar Powerball y Mega Millions
-            </a>
-          ) : null}
-          {["leidsa", "real", "lotedom"].includes(params.slug) ? (
-            <a href="/que-es-el-super-pale" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
-              · ¿Qué es el Súper Palé?
-            </a>
-          ) : null}
-        </div>
-
+      <main className="mx-auto max-w-3xl px-6 py-6 sm:px-10 sm:py-10">
+        {/* Los resultados van primero (5-dic-2026): en el celular la gente veia
+            titulo, botones, regalia y buscador antes del primer numero. */}
         {sorteos.length === 0 ? (
           <p className="text-sm" style={{ color: COLOR_TEXTO_SECUNDARIO }}>Todavía no hay productos registrados para esta lotería.</p>
         ) : (
@@ -535,7 +445,9 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
                   )}
 
                   {hayDatosSuficientes ? (
-                    <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[#10203A]/8 pt-4">
+                    <details className="mt-4 border-t border-[#10203A]/8 pt-3">
+                      <summary className="cursor-pointer font-mono text-xs font-semibold" style={{ color: COLOR_AZUL }}>📊 Ver números calientes y fríos</summary>
+                    <div className="mt-3 grid grid-cols-2 gap-4">
                       <div>
                         <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wide" style={{ color: COLOR_TEXTO_SECUNDARIO }}>🔥 Más calientes</p>
                         <div className="flex flex-wrap gap-1">
@@ -564,6 +476,7 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
                         Basado en {sorteosContados} sorteos guardados. Entre más historial acumulemos, más útil se pone esto.
                       </p>
                     </div>
+                    </details>
                   ) : null}
                 </div>
               );
@@ -588,6 +501,102 @@ export default async function PaginaLoteria(props: { params: Promise<{ slug: str
               return `🎯 Resultados de ${loteriaData.nombre} — La Bankera RD\n\n${lineas ? lineas + "\n\n" : ""}Míralos aquí 👉 https://labankerard.com/${params.slug}`;
             })()}
           />
+        ) : null}
+
+        <div className="mt-8">
+          <NavPildoras />
+  
+          <AvisoRegalia diasParaPago={diasParaRegalia()} pagina="loteria" />
+  
+          <a
+            href="/buscador"
+            className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E7A63C]/40 bg-[#E7A63C]/10 px-4 py-2 text-sm font-semibold text-[#10203A] hover:bg-[#E7A63C]/20"
+          >
+            🔎 ¿Buscas un número en especial? Consulta cuándo fue la última vez que salió.
+          </a>
+  
+          <div className="mb-6 flex flex-wrap gap-2">
+            <a href="/como-jugar-loteria" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+              ¿Cómo jugar quiniela, palé y tripleta?
+            </a>
+            {params.slug === "leidsa" ? (
+              <a href="/juegos-de-leidsa" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de Leidsa?
+              </a>
+            ) : null}
+            {params.slug === "nacional" ? (
+              <a href="/historia-loteria-nacional" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · Historia de la Lotería Nacional
+              </a>
+            ) : null}
+            {params.slug === "real" ? (
+              <a href="/juegos-de-loteria-real" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de Lotería Real?
+              </a>
+            ) : null}
+            {params.slug === "loteka" ? (
+              <a href="/juegos-de-loteka" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de Loteka?
+              </a>
+            ) : null}
+            {params.slug === "la-primera" ? (
+              <a href="/juegos-de-la-primera" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de La Primera?
+              </a>
+            ) : null}
+            {params.slug === "lotedom" ? (
+              <a href="/juegos-de-lotedom" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de LoteDom?
+              </a>
+            ) : null}
+            {params.slug === "la-suerte" ? (
+              <a href="/juegos-de-la-suerte-dominicana" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de La Suerte Dominicana?
+              </a>
+            ) : null}
+            {params.slug === "nacional" ? (
+              <a href="/juegos-de-la-loteria-nacional" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan los juegos de la Lotería Nacional?
+              </a>
+            ) : null}
+            {params.slug === "anguila" ? (
+              <a href="/que-es-anguila-lottery" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · Lotería de Anguila: horarios y cómo funciona
+              </a>
+            ) : null}
+            {params.slug === "sxm" ? (
+              <a href="/que-es-king-lottery-sint-maarten" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · King Lottery (Sint Maarten): cómo funciona
+              </a>
+            ) : null}
+            {params.slug === "haiti" ? (
+              <a href="/que-es-haiti-bolet" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Qué es el Haití Bolet?
+              </a>
+            ) : null}
+            {["new-york", "florida", "loterias-americanas"].includes(params.slug) ? (
+              <a href="/guia-loterias-americanas" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Cómo funcionan las loterías americanas?
+              </a>
+            ) : null}
+            {["powerball", "mega-millions"].includes(params.slug) ? (
+              <a href="/como-jugar-powerball" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · Cómo jugar Powerball y Mega Millions
+              </a>
+            ) : null}
+            {["leidsa", "real", "lotedom"].includes(params.slug) ? (
+              <a href="/que-es-el-super-pale" className="font-mono text-xs underline" style={{ color: COLOR_AZUL }}>
+                · ¿Qué es el Súper Palé?
+              </a>
+            ) : null}
+          </div>
+  
+        </div>
+
+        {DESCRIPCIONES_LOTERIA[params.slug] ? (
+          <p className="mt-8 text-sm leading-relaxed text-[#2E3B48]">
+            {DESCRIPCIONES_LOTERIA[params.slug]}
+          </p>
         ) : null}
 
         <section className="mt-10">

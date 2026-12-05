@@ -58,6 +58,12 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python scraper/guardar_anguila_horas.py
 
+      - name: "Correr el scraper (Haiti Bolet, los 6 sorteos)"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python scraper/guardar_haiti_bolet.py
+
       - name: "Correr el scraper (MegaLotto de Loteka)"
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

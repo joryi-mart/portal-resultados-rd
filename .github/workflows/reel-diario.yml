@@ -13,6 +13,11 @@ name: Reel diario de deportes
 #     - cron: "0 15 * * *"   # 11:00 AM hora de RD (respaldo)
 on:
   workflow_dispatch: # permite correrlo manualmente desde la pestaña "Actions" en GitHub
+    inputs:
+      forzar:
+        description: "Escribe si para generar los reels (en pausa desde el 10-nov-2026)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -23,6 +28,9 @@ concurrency:
 
 jobs:
   reel:
+    # Un programador externo lo sigue lanzando a las 8 y 11 AM de RD sin
+    # "forzar": asi no hace nada (pausa de Facebook, 10-nov-2026).
+    if: github.event.inputs.forzar == 'si'
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
