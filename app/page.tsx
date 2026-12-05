@@ -183,7 +183,11 @@ export default async function Home() {
   // Diseno minimalista (5-dic-2026): "Lo ultimo que salio" y "Lo que falta hoy"
   // arriba, como hacen las paginas de loteria mas visitadas.
   const deHoy = ultimosResultados.filter(function (r) { return r.fecha === hoy; });
-  const loUltimo = (deHoy.length > 0 ? deHoy : ultimosResultados).slice(0, 8);
+  // Por hora del sorteo (no por cuando se guardo: una carga atrasada no debe salir primero).
+  const claveHora = function (r: UltimoResultado) { return r.fecha + " " + horaSorteoEfectiva(r.sorteoId, r.horaSorteo || "00:00", r.fecha); };
+  const loUltimo = (deHoy.length > 0 ? deHoy.slice() : ultimosResultados.slice(0, 30))
+    .sort(function (a, b) { return claveHora(b).localeCompare(claveHora(a)); })
+    .slice(0, 8);
   const minutosAhora = hoyRD.getUTCHours() * 60 + hoyRD.getUTCMinutes();
   const letraHoy = ["D", "L", "M", "X", "J", "V", "S"][hoyRD.getUTCDay()];
   type Falta = { loteriaNombre: string; loteriaSlug: string; sorteoNombre: string; hora: string };
@@ -212,14 +216,14 @@ export default async function Home() {
         />
       ) : null}
       <div className="mx-auto max-w-5xl px-4 pt-5 sm:px-8">
-        <p className="text-sm font-semibold capitalize text-[#5C6B78]">{fechaTitulo}</p>
+        <p className="text-sm font-semibold text-[#5C6B78]">{fechaTitulo.charAt(0).toUpperCase() + fechaTitulo.slice(1).toLowerCase()}</p>
         <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold leading-tight text-[#10203A] sm:text-4xl">
           Loterías dominicanas de hoy
         </h1>
         {horaUltimoResultado ? (
           <p className="mt-1 text-sm text-[#5C6B78]">Último resultado a las {horaUltimoResultado}</p>
         ) : null}
-        <nav aria-label="Elegir lotería" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <nav aria-label="Elegir lotería" className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
           {CHIPS.map(function (c) {
             return (
               <a key={c.slug} href={"/" + c.slug} className="shrink-0 rounded-full border border-[#E0DDD4] bg-white px-4 py-2 text-sm font-semibold text-[#10203A] hover:border-[#10203A]">
